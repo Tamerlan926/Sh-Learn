@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-box">
+    <h2>Последние публикации</h2>
+    {% if posts %}
+        {% for post in posts %}
+        <div class="post">
+            <h3>{{ post.title }}</h3>
+            <div class="post-meta">
+                <span>Автор: {{ post.author.username }}</span>
+                <span>{{ post.created_at.strftime('%d.%m.%Y %H:%M') }}</span>
+            </div>
+            <div class="post-body">
+                {{ post.body }}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">
+            <p>Постов пока нет</p>
+            <a href="/register" class="btn-primary">Зарегистрироваться</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
